@@ -336,6 +336,9 @@ class Team
     channel = slack_client.conversations_open(users: activated_user_id)
     logger.info "Sending welcome DM to #{activated_user_id} for #{self}."
     slack_client.chat_postMessage(text: INSTALLED_TEXT, channel: channel.channel.id, as_user: true)
+  rescue Slack::Web::Api::Errors::MissingScope => e
+    # the install succeeded, only the welcome DM is missing a scope
+    logger.warn "Cannot send welcome DM to #{activated_user_id} for #{self}, #{e.message}."
   end
 
   def subscribed!

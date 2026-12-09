@@ -144,6 +144,18 @@ describe SlackGamebot::Api::Endpoints::TeamsEndpoint do
         end.to change(Team, :count).by(1)
       end
 
+      it 'creates a team when the welcome DM is missing a scope' do
+        allow_any_instance_of(Slack::Web::Client).to receive(:conversations_open).and_raise(Slack::Web::Api::Errors::MissingScope.new('missing_scope'))
+        expect(SlackRubyBotServer::Service.instance).to receive(:start!)
+        logger = instance_double(Logger, info: nil)
+        allow_any_instance_of(Team).to receive(:logger).and_return(logger)
+        expect(logger).to receive(:warn).with(/Cannot send welcome DM.*missing_scope/)
+        expect do
+          team = client.teams._post(code: 'code')
+          expect(team.team_id).to eq 'team_id'
+        end.to change(Team, :count).by(1)
+      end
+
       it 'reactivates a deactivated team' do
         expect_any_instance_of(Team).to receive(:welcome_dm!)
         expect(SlackRubyBotServer::Service.instance).to receive(:start!)

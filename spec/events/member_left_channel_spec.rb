@@ -32,4 +32,18 @@ describe 'events/member_left_channel' do
       expect(channel.reload.enabled).to be false
     end
   end
+
+  context 'with an unknown team' do
+    before do
+      event[:team] = 'unknown_team_id'
+    end
+
+    it 'ignores the event' do
+      allow(SlackGamebot::Api::Middleware.logger).to receive(:info)
+      post '/api/slack/event', event_envelope
+      expect(last_response.status).to eq 201
+      expect(JSON.parse(last_response.body)).to eq('ok' => false)
+      expect(SlackGamebot::Api::Middleware.logger).to have_received(:info).with(/Cannot find team with ID unknown_team_id/)
+    end
+  end
 end
