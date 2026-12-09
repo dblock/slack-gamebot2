@@ -71,4 +71,15 @@ describe 'events/app_home_opened' do
       expect(JSON.parse(last_response.body)).to eq('ok' => true)
     end
   end
+
+  context 'with an unknown team' do
+    it 'ignores the event' do
+      event_envelope[:team_id] = 'unknown_team_id'
+      allow(SlackGamebot::Api::Middleware.logger).to receive(:info)
+      post '/api/slack/event', event_envelope
+      expect(last_response.status).to eq 201
+      expect(JSON.parse(last_response.body)).to eq('ok' => true)
+      expect(SlackGamebot::Api::Middleware.logger).to have_received(:info).with(/Cannot find team with ID unknown_team_id/)
+    end
+  end
 end

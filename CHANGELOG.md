@@ -1,5 +1,6 @@
 ### Change Log
 
+* 2026/12/09: Ignore Slack events for teams that no longer exist and keep a team install working when the welcome DM is missing a Slack scope - [@dblock](https://github.com/dblock), [@Claude](https://claude.com/claude-code).
 * 2026/11/20: Update rack to 3.2.9 - [@dblock](https://github.com/dblock).
 * 2026/11/20: Upgrade Ruby to 4.0.10 and update dependencies to their latest minor versions, leaving Stripe dependencies unchanged - [@dblock](https://github.com/dblock), [@Copilot](https://github.com/apps/copilot-swe-agent).
 * 2026/10/25: Redesign the website with Sup2-inspired layout, shared navigation, clear game demonstrations, pricing, expandable FAQ and a complete command reference while preserving the original ping-pong background photograph, Slack installation, live statistics, payments, and privacy text - [@dblock](https://github.com/dblock), [@Copilot](https://github.com/apps/copilot-swe-agent).

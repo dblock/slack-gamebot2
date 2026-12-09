@@ -3,8 +3,17 @@
 SlackRubyBotServer::Events.configure do |config|
   include SlackGamebot::Models::Mixins::Pluralize
 
+  # events for teams that have been removed are expected, ignore them
+  def find_event_team(team_id)
+    team = Team.where(team_id: team_id).first
+    SlackGamebot::Api::Middleware.logger.info "Cannot find team with ID #{team_id}." unless team
+    team
+  end
+
   def parse_team_event(event)
-    team = Team.where(team_id: event[:event][:team]).first || raise("Cannot find team with ID #{event[:event][:team]}.")
+    team = find_event_team(event[:event][:team])
+    return nil unless team
+
     data = Slack::Messages::Message.new(event[:event]).merge(team: team)
     return nil unless data.user == data.team.bot_user_id
 
@@ -12,7 +21,9 @@ SlackRubyBotServer::Events.configure do |config|
   end
 
   def parse_user_event(event)
-    team = Team.where(team_id: event[:team_id]).first || raise("Cannot find team with ID #{event[:team_id]}.")
+    team = find_event_team(event[:team_id])
+    return nil unless team
+
     Slack::Messages::Message.new(event[:event]).merge(team: team)
   end
 
