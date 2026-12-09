@@ -1,5 +1,6 @@
 ### Change Log
 
+* 2026/12/09: Request the `im:write` Slack scope, which the welcome DM sent to the user who installs the bot needs to open a direct message - [@dblock](https://github.com/dblock).
 * 2026/12/09: Respond to unsupported HTTP methods with a quiet 405 and stop reporting Grape 4xx client errors (`405`, `Not Found`, parameter validation) to New Relic - [@dblock](https://github.com/dblock), [@Claude](https://claude.com/claude-code).
 * 2026/12/09: Ignore Slack events for teams that no longer exist and keep a team install working when the welcome DM is missing a Slack scope - [@dblock](https://github.com/dblock), [@Claude](https://claude.com/claude-code).
 * 2026/11/20: Update rack to 3.2.9 - [@dblock](https://github.com/dblock).
